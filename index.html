@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para Tânia ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    min-height:100vh;
+    color:white;
+}
+
+.tela-inicial{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    text-align:center;
+    padding:20px;
+}
+
+.tela-inicial h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:pulse 2s infinite;
+}
+
+.tela-inicial p{
+    max-width:600px;
+    margin-bottom:30px;
+    font-size:1.2rem;
+}
+
+.btn{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#e91e63;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ffe6ee;
+}
+
+.conteudo{
+    display:none;
+    padding:40px 20px;
+    text-align:center;
+}
+
+h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.texto{
+    max-width:850px;
+    margin:auto;
+    font-size:1.3rem;
+    line-height:1.9;
+    background:rgba(255,255,255,0.12);
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+}
+
+.destaque{
+    color:#fff4b5;
+    font-weight:bold;
+}
+
+.contador{
+    margin-top:40px;
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:25px;
+    display:inline-block;
+}
+
+.tempo{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.caixa{
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:20px;
+    min-width:110px;
+}
+
+.caixa span{
+    display:block;
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.flores{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    top:0;
+    left:0;
+}
+
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:30px;
+    animation:cair linear infinite;
+}
+
+@keyframes cair{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+.musica{
+    margin-top:35px;
+}
+
+.botao-musica{
+    margin-top:20px;
+    background:#fff;
+    color:#e91e63;
+    border:none;
+    padding:14px 28px;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.botao-musica:hover{
+    transform:scale(1.08);
+}
+
+footer{
+    margin-top:50px;
+    font-size:1rem;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flores" id="flores"></div>
+
+<div class="tela-inicial" id="inicio">
+    <h1>🌹 Para Tânia 🌹</h1>
+
+    <p>
+        Existe alguém muito especial prestes a abrir essa página...
+        alguém que consegue iluminar o dia de todo mundo apenas existindo.
+    </p>
+
+    <button class="btn" onclick="abrirPagina()">
+        Abrir surpresa ❤️
+    </button>
+</div>
+
+<div class="conteudo" id="conteudo">
+
+    <h2>Tânia ❤️</h2>
+
+    <div class="texto">
+        Você é uma pessoa <span class="destaque">incrível, rara e especial</span>.
+        Tem um jeito louquinho mase o charme ja falei, o sorriso nen se fala,
+        e uma presença que faz diferença na vida de quem está perto de você.
+
+        <br><br>
+
+        Às vezes a vida coloca pessoas no nosso caminho sem avisar,
+        mas quando coloca alguém como você,
+        tudo fica mais bonito, leve e verdadeiro.
+
+        <br><br>
+
+        Quero que você nunca esqueça o quanto é importante,
+        não só pra mim,
+        mas pra todos que têm a sorte de conhecer você.
+
+        <br><br>
+
+        E talvez...
+        como na música do Veigh,
+        <span class="destaque">
+        "talvez você precise de mim"
+        </span>
+        do mesmo jeito que eu gosto de ter você por perto. ❤️
+    </div>
+
+    <div class="musica">
+        <h3>Música que lembra você 🎵</h3>
+
+        <button class="botao-musica" onclick="tocarMusica()">
+            ▶ Tocar Música
+        </button>
+
+        <audio id="audio">
+            <source src="musica.mp3" type="audio/mp3">
+        </audio>
+
+        <p style="margin-top:10px;font-size:14px;">
+           
+        </p>
+    </div>
+
+    <div class="contador">
+        <h3>🎂 Contagem para o grande dia vulgo 36 🎂</h3>
+
+        <div class="tempo">
+            <div class="caixa">
+                <span id="dias">0</span>
+                Dias
+            </div>
+
+            <div class="caixa">
+                <span id="horas">0</span>
+                Horas
+            </div>
+
+            <div class="caixa">
+                <span id="minutos">0</span>
+                Min
+            </div>
+
+            <div class="caixa">
+                <span id="segundos">0</span>
+                Seg
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Feito com carinho ❤️
+    </footer>
+
+</div>
+
+<script>
+
+function abrirPagina(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("conteudo").style.display="block";
+}
+
+function tocarMusica(){
+    document.getElementById("audio").play();
+}
+
+function criarFlores(){
+    const flores = document.getElementById("flores");
+
+    setInterval(()=>{
+        const flower = document.createElement("div");
+
+        flower.classList.add("flower");
+        flower.innerHTML = "🌹";
+
+        flower.style.left = Math.random()*100 + "vw";
+        flower.style.animationDuration = (Math.random()*3 + 4) + "s";
+
+        flores.appendChild(flower);
+
+        setTimeout(()=>{
+            flower.remove();
+        },7000);
+
+    },300);
+}
+
+criarFlores();
+
+function atualizarContador(){
+
+    const anoAtual = new Date().getFullYear();
+    let aniversario = new Date(`${anoAtual}-11-05T00:00:00`);
+
+    if(new Date() > aniversario){
+        aniversario = new Date(`${anoAtual + 1}-11-05T00:00:00`);
+    }
+
+    const agora = new Date();
+    const diferenca = aniversario - agora;
+
+    const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferenca / 1000) % 60);
+
+    document.getElementById("dias").innerHTML = dias;
+    document.getElementById("horas").innerHTML = horas;
+    document.getElementById("minutos").innerHTML = minutos;
+    document.getElementById("segundos").innerHTML = segundos;
+}
+
+setInterval(atualizarContador,1000);
+
+</script>
+
+</body>
+</html>
